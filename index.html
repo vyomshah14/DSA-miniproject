@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking | C++ Wasm Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-container main-layout">
+        <header>
+            <h1>Smart<span>Parking</span></h1>
+            <p class="subtitle">Client-Side C++ Engine</p>
+        </header>
+
+        <main class="dashboard">
+            <section class="controls-section">
+                <div class="panel">
+                    <h3>Vehicle Entry</h3>
+                    <div class="input-group">
+                        <input type="text" id="plateInput" placeholder="License Plate (e.g. MH12-1234)">
+                        <select id="typeSelect">
+                            <option value="0">Car</option>
+                            <option value="1">Bike</option>
+                            <option value="2">Truck</option>
+                            <option value="3">EV Car</option>
+                        </select>
+                        <button id="btnEnter" class="btn-primary">Park Vehicle</button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Vehicle Exit & Search</h3>
+                    <div class="input-group">
+                        <input type="text" id="actionPlateInput" placeholder="License Plate">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem;">
+                            <button id="btnExit" class="btn-secondary">Exit Vehicle</button>
+                            <button id="btnSearch" class="btn-outline">Search Plate</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>System Reports</h3>
+                    <div class="btn-grid">
+                        <button id="btnActive" class="btn-outline">Show Active</button>
+                        <button id="btnMap" class="btn-outline">Slot Map</button>
+                        <button id="btnReport" class="btn-outline">Revenue Report</button>
+                        <button id="btnUndo" class="btn-outline">Undo Last</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="output-section">
+                <div class="console-header">
+                    <h3>System Console</h3>
+                    <div class="status-badge">
+                        <span class="dot" id="statusDot"></span>
+                        <span id="statusText">Loading Wasm...</span>
+                    </div>
+                </div>
+                <div class="console-window">
+                    <pre id="outputDisplay">System starting...</pre>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built with Emscripten & WebAssembly</p>
+        </footer>
+    </div>
+
+    <!-- Script order is critical: Define Module configuration before loading Wasm glue code -->
+    <script src="script.js"></script>
+    <script src="test.js"></script>
+</body>
+</html>
